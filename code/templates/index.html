@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task Tracker</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 50px auto; padding: 20px; }
+        .task { background: #f4f4f4; margin: 10px 0; padding: 15px; border-radius: 5px; display: flex; justify-content: space-between; align-items: center; }
+        .priority { font-weight: bold; color: #333; }
+        .remove-btn { background: #dc3545; color: white; border: none; padding: 5px 10px; border-radius: 3px; cursor: pointer; }
+        .add-form { background: #e9ecef; padding: 20px; border-radius: 5px; margin-bottom: 20px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input, select { width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 3px; }
+        .submit-btn { background: #28a745; color: white; border: none; padding: 10px 20px; border-radius: 3px; cursor: pointer; }
+        .no-tasks { text-align: center; color: #666; font-style: italic; }
+    </style>
+</head>
+<body>
+    <h1>Task Tracker</h1>
+    
+    <div class="add-form">
+        <h3>Add New Task</h3>
+        <form method="POST" action="/add">
+            <div class="form-group">
+                <label for="name">Task Name:</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="priority">Priority (1-5):</label>
+                <select id="priority" name="priority" required>
+                    <option value="1">1 - Low</option>
+                    <option value="2">2</option>
+                    <option value="3">3 - Medium</option>
+                    <option value="4">4</option>
+                    <option value="5">5 - High</option>
+                </select>
+            </div>
+            <button type="submit" class="submit-btn">Add Task</button>
+        </form>
+    </div>
+
+    <h3>Tasks</h3>
+    {% if tasks %}
+        {% for task in tasks %}
+        <div class="task">
+            <div>
+                <span class="priority">[Priority {{ task.priority }}]</span>
+                {{ task.name }}
+            </div>
+            <a href="/remove/{{ task.id }}" onclick="return confirm('Remove this task?')">
+                <button class="remove-btn">Remove</button>
+            </a>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="no-tasks">No tasks found.</div>
+    {% endif %}
+</body>
+</html>
